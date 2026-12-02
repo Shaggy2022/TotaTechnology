@@ -6,6 +6,7 @@ import { useState } from "react";
 
 export default function Navbar() {
   const [mostrarCategorias, setMostrarCategorias] = useState(false);
+  const [mostrarAudifonos, setMostrarAudifonos] = useState(false);
 
   return (
     <header className="bg-[#050B18] border-b border-blue-600">
@@ -63,44 +64,76 @@ export default function Navbar() {
                 className="absolute top-full left-0 mt-2 w-full md:min-w-[250px] bg-[#091226] border border-blue-700
                 rounded-xl shadow-xl z-50"
               >
-                <div className="relative group">
-                  <a
-                    href="#productos"
-                    className="block px-5 py-4 text-white hover:bg-blue-600 rounded-t-xl"
+                <div className="relative">
+
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setMostrarAudifonos(!mostrarAudifonos);
+                    }}
+                    className="w-full text-left px-5 py-4 text-white hover:bg-blue-600 rounded-t-xl
+                    flex justify-between items-center"
                   >
-                    🎧 Audífonos ▸
-                  </a>
+                    🎧 Audífonos
 
-                  <div
-                    className="hidden group-hover:block absolute left-full top-0 min-w-[220px]
-                    bg-[#091226] border border-blue-700 rounded-xl"
-                  >
-                    <a
-                      href="#productos"
-                      className="block px-5 py-4 text-white hover:bg-blue-600"
-                    >
-                      🎧 Audífonos Disney
-                    </a>
+                    {mostrarAudifonos ? "▼" : "▶"}
+                  </button>
 
-                    <a
-                      href="#productos"
-                      className="block px-5 py-4 text-white hover:bg-blue-600"
-                    >
-                      🎧 Audífonos de cuello
-                    </a>
+                  {mostrarAudifonos && (
+                    <div
+                      className="
+    md:absolute
+    md:left-full
+    md:top-0
 
-                    <a
-                      href="#productos"
-                      className="block px-5 py-4 text-white hover:bg-blue-600"
+    mt-2
+    md:mt-0
+
+    w-full
+    md:min-w-[250px]
+
+    bg-[#091226]
+    border
+    border-blue-700
+    rounded-xl
+    shadow-xl
+  "
                     >
-                      🎧 Audífonos Tipo Deadema
-                    </a>
-                  </div>
+                      <a
+                        href="/categoria/1"
+                        className="block px-5 py-4 text-white hover:bg-blue-600"
+                      >
+                        🎧 Audífonos Normales Inalámbricos
+                      </a>
+
+                      <a
+                        href="/categoria/2"
+                        className="block px-5 py-4 text-white hover:bg-blue-600"
+                      >
+                        🎧 Audífonos con diseño de Disney
+                      </a>
+
+                      <a
+                        href="/categoria/3"
+                        className="block px-5 py-4 text-white hover:bg-blue-600"
+                      >
+                        🎧 Audífonos de cuello
+                      </a>
+
+                      <a
+                        href="/categoria/4"
+                        className="block px-5 py-4 text-white hover:bg-blue-600"
+                      >
+                        🎧 Audífonos Tipo Diadema
+                      </a>
+                    </div>
+                  )}
+
                 </div>
 
                 <div className="relative group">
                   <a
-                    href="#productos"
+                    href="/categoria/5"
                     className="block px-5 py-4 text-white hover:bg-blue-600 rounded-t-xl"
                   >
                     🔋 Power Bank
