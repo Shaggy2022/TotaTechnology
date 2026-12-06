@@ -11,7 +11,7 @@ type Props = {
   descripcion: string;
   precio: number;
   imagen: string;
-  video: string;
+  video?: string | null;
 };
 
 export default function ProductCard({
@@ -30,8 +30,7 @@ export default function ProductCard({
       id,
       nombre,
       precio,
-      imagen,
-      video
+      imagen
     });
 
     // Toast que aparece arriba

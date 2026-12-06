@@ -6,7 +6,7 @@ type Producto = {
   descripcion: string;
   precio: number;
   imagen: string;
-  video: string;
+  video?: string | null;
 };
 
 interface Props {
