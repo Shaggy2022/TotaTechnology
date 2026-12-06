@@ -204,7 +204,7 @@ const crearPedido = async (
               <div className="space-y-4 text-center">
 
                   <p>
-                      📱 Nequi: pendiente
+                      📱 Nequi: 3124285234 - Jaime Leon
                   </p>
 
                   <p>

@@ -41,7 +41,7 @@ export async function POST(req: Request) {
 
     await resend.emails.send({
       from: 'onboarding@resend.dev',
-      to: "jose.mayorga1475@gmail.com",
+      to: "Ttechnology784@gmail.com",
       subject: `Nuevo Pedido #${pedido.id}`,
       html: `
         <h2>🛒 Nuevo pedido recibido para Tota Technology</h2>

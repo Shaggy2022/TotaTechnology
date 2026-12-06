@@ -11,6 +11,7 @@ type Props = {
   descripcion: string;
   precio: number;
   imagen: string;
+  video: string;
 };
 
 export default function ProductCard({
@@ -18,7 +19,8 @@ export default function ProductCard({
   nombre,
   descripcion,
   precio,
-  imagen
+  imagen,
+  video
 }: Props) {
   const { agregarProducto } = useCart();
   const [agregado, setAgregado] = useState(false);
@@ -29,6 +31,7 @@ export default function ProductCard({
       nombre,
       precio,
       imagen,
+      video
     });
 
     // Toast que aparece arriba
@@ -41,17 +44,40 @@ export default function ProductCard({
       setAgregado(false);
     }, 2000);
   };
+  
+  console.log("NOMBRE:", nombre);
+  console.log("VIDEO:", video);
 
   return (
     <div className="bg-[#0B1020] rounded-xl border border-blue-900 p-5">
 
       <div className="relative h-56 mb-4">
-        <Image
-          src={imagen}
-          alt={nombre}
-          fill
-          className="object-contain rounded-lg"
-        />
+
+        {video ? (
+
+          <video
+            className="w-full h-full object-cover rounded-lg"
+            controls
+          >
+            <source
+              src={video}
+              type="video/mp4"
+            />
+
+            Tu navegador no soporta video.
+          </video>
+
+        ) : (
+
+          <Image
+            src={imagen}
+            alt={nombre}
+            fill
+            className="object-contain rounded-lg"
+          />
+
+        )}
+
       </div>
 
       <h3 className="text-xl font-bold text-white">

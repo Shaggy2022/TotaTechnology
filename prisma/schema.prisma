@@ -33,6 +33,7 @@ model Producto {
   precio      Float
   stock       Int
   imagen      String
+  video       String?
 
   categoriaId Int
   categoria   Categoria @relation(fields: [categoriaId], references: [id])

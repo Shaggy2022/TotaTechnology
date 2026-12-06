@@ -6,6 +6,7 @@ type Producto = {
   descripcion: string;
   precio: number;
   imagen: string;
+  video: string;
 };
 
 interface Props {
@@ -30,6 +31,7 @@ export default function ProductosDestacados({
             descripcion={producto.descripcion}
             precio={producto.precio}
             imagen={producto.imagen}
+            video={producto.video}
           />
         ))}
       </div>

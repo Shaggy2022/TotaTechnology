@@ -139,6 +139,15 @@ export default function Navbar() {
                     🔋 Power Bank
                   </a>
                 </div>
+
+                <div className="relative group">
+                  <a
+                    href="/categoria/6"
+                    className="block px-5 py-4 text-white hover:bg-blue-600 rounded-t-xl"
+                  >
+                    🎁 Jueguetes Navideños
+                  </a>
+                </div>
               </div>
             )}
           </div>
